@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass Pemasaran SMK - Bab 4</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        space: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyberBg: '#030712',
+                        cyberCard: 'rgba(17, 24, 39, 0.7)',
+                        neonCyan: '#00f2ff',
+                        neonPink: '#ff007a',
+                        neonYellow: '#facc15',
+                        neonGreen: '#10b981',
+                    },
+                    boxShadow: {
+                        neonCyanGlow: '0 0 15px rgba(0, 242, 255, 0.35)',
+                        neonPinkGlow: '0 0 15px rgba(255, 0, 122, 0.35)',
+                        neonGreenGlow: '0 0 15px rgba(16, 185, 129, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Transitions */
+        .slide {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+            pointer-events: auto;
+        }
+        .slide-inactive-left {
+            opacity: 0;
+            transform: scale(0.9) translateX(-100%);
+            pointer-events: none;
+        }
+        .slide-inactive-right {
+            opacity: 0;
+            transform: scale(0.9) translateX(100%);
+            pointer-events: none;
+        }
+        .glass {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        .text-glow-pink {
+            text-shadow: 0 0 10px rgba(255, 0, 122, 0.5);
+        }
+        /* Custom scrollbar for dashboard sub-areas */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 255, 0.3);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-cyberBg text-slate-200 overflow-hidden font-sans h-screen w-screen flex flex-col justify-between">
+
+    <!-- TOP HEADER BAR -->
+    <header class="glass px-8 py-4 flex justify-between items-center z-50 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-neonPink animate-pulse shadow-neonPinkGlow"></span>
+            <span class="font-space font-bold tracking-widest text-sm text-slate-400">SMK MARKETING ACADEMY</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="px-3 py-1 bg-slate-800/80 rounded-full border border-slate-700 text-xs text-neonCyan font-mono">
+                BAB 4: CONVENTIONAL VS DIGITAL
+            </div>
+            <!-- Progress Tracker -->
+            <div class="text-xs text-slate-400 font-mono">
+                Slide <span id="currentSlideNum" class="text-neonCyan font-bold">1</span> / <span id="totalSlidesNum">12</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SLIDES WRAPPER -->
+    <main class="relative flex-grow w-full max-w-7xl mx-auto px-4 my-auto h-[600px] flex items-center justify-center overflow-hidden">
+        
+        <!-- SLIDE 1: INTRO (THE SHOWDOWN) -->
+        <section id="slide-0" class="slide slide-active absolute w-full h-full flex flex-col justify-center items-center text-center">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.15)_0,transparent_60%)] pointer-events-none"></div>
+            <div class="glass p-10 rounded-3xl max-w-4xl shadow-neonCyanGlow border-neonCyan/30 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 bg-neonPink/20 text-neonPink text-xs font-bold uppercase rounded-bl-xl tracking-wider">
+                    interactive presentation
+                </div>
+                <h3 class="text-neonPink font-space font-semibold tracking-widest text-lg mb-2">BATTLE OF THE CENTURY</h3>
+                <h1 class="text-6xl md:text-7xl font-space font-extrabold tracking-tight mb-6">
+                    PEMASARAN <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan to-neonPink text-glow-cyan">KONVENSIONAL VS DIGITAL</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-8 font-light">
+                    Kupas tuntas karakteristik, efisiensi biaya, regulasi, dan etika dasar penawaran untuk memenangkan pasar UMKM modern.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="nextSlide()" class="px-8 py-4 bg-gradient-to-r from-neonCyan to-cyan-600 text-black font-space font-bold uppercase tracking-wider rounded-xl shadow-lg hover:shadow-neonCyanGlow hover:scale-105 active:scale-95 transition-all">
+                        Mulai Belajar <i class="fa-solid fa-play ml-2"></i>
+                    </button>
+                    <div class="px-5 py-4 bg-slate-900/80 border border-slate-700 text-xs text-slate-400 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-keyboard text-neonCyan"></i> Gunakan tombol panah <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded">→</kbd>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: ROADMAP (THE 4-WEEK BATTLE) -->
+        <section id="slide-1" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <h2 class="slide-title text-3xl md:text-4xl font-space font-bold mb-6 text-glow-cyan"><i class="fa-solid fa-map-location-dot text-neonCyan mr-3"></i>Peta Perjalanan 4 Minggu</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full">
+                <!-- Minggu 11 -->
+                <div onclick="goToSlide(2)" class="glass p-6 rounded-2xl cursor-pointer hover:border-neonPink/50 hover:bg-neonPink/5 transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neonPink/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-print text-neonPink text-xl"></i>
+                    </div>
+                    <span class="text-xs text-neonPink font-bold uppercase tracking-wider font-mono">Minggu 11</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Konvensional</h3>
+                    <p class="text-sm text-slate-400">Bedah media cetak fisik (Brosur, Baliho, Katalog) dan efektivitas lokal.</p>
+                </div>
+                <!-- Minggu 12 -->
+                <div onclick="goToSlide(4)" class="glass p-6 rounded-2xl cursor-pointer hover:border-neonCyan/50 hover:bg-neonCyan/5 transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neonCyan/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button text-neonCyan text-xl"></i>
+                    </div>
+                    <span class="text-xs text-neonCyan font-bold uppercase tracking-wider font-mono">Minggu 12</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Ekosistem Digital</h3>
+                    <p class="text-sm text-slate-400">Analisis fungsional Marketplace & Instagram Business penarik pembeli.</p>
+                </div>
+                <!-- Minggu 13 -->
+                <div onclick="goToSlide(6)" class="glass p-6 rounded-2xl cursor-pointer hover:border-neonYellow/50 hover:bg-neonYellow/5 transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neonYellow/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-scale-balanced text-neonYellow text-xl"></i>
+                    </div>
+                    <span class="text-xs text-neonYellow font-bold uppercase tracking-wider font-mono">Minggu 13</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Komparasi & Biaya</h3>
+                    <p class="text-sm text-slate-400">Studi efisiensi iklan cetak vs digital berbayar dengan live simulator.</p>
+                </div>
+                <!-- Minggu 14 -->
+                <div onclick="goToSlide(9)" class="glass p-6 rounded-2xl cursor-pointer hover:border-neonGreen/50 hover:bg-neonGreen/5 transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gavel text-neonGreen text-xl"></i>
+                    </div>
+                    <span class="text-xs text-neonGreen font-bold uppercase tracking-wider font-mono">Minggu 14</span>
+                    <h3 class="text-lg font-bold text-white mt-1 mb-2">Etika & Regulasi</h3>
+                    <p class="text-sm text-slate-400">Aturan hukum, UU ITE, menghindari penipuan & fake review.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: MINGGU 11 - KONVENSIONAL (INTERACTIVE MEDIA INSPECTOR) -->
+        <section id="slide-2" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-neonPink/20 text-neonPink text-xs font-bold rounded-md uppercase tracking-wider">Minggu 11: Aktivitas Utama</span>
+                <span class="text-xs text-slate-400">Klik tab untuk menginspeksi media!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Kekuatan Pemasaran Konvensional</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Tab Menu (Left) -->
+                <div class="md:col-span-4 flex flex-col gap-2">
+                    <button onclick="inspectMedia('brosur')" id="btn-brosur" class="inspect-tab-btn flex items-center justify-between p-4 rounded-xl text-left font-space font-semibold transition-all bg-neonPink text-black">
+                        <span><i class="fa-solid fa-file-invoice mr-2"></i> Brosur & Pamflet</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button onclick="inspectMedia('katalog')" id="btn-katalog" class="inspect-tab-btn flex items-center justify-between p-4 rounded-xl text-left font-space font-semibold transition-all bg-slate-800/60 text-slate-300 hover:bg-slate-700/50">
+                        <span><i class="fa-solid fa-book-open mr-2"></i> Katalog Produk</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button onclick="inspectMedia('baliho')" id="btn-baliho" class="inspect-tab-btn flex items-center justify-between p-4 rounded-xl text-left font-space font-semibold transition-all bg-slate-800/60 text-slate-300 hover:bg-slate-700/50">
+                        <span><i class="fa-solid fa-image mr-2"></i> Baliho Pinggir Jalan</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Display Screen (Right) -->
+                <div class="md:col-span-8 glass p-6 rounded-2xl relative overflow-hidden flex flex-col justify-between">
+                    <div id="media-content">
+                        <!-- Brosur content default -->
+                        <h3 class="text-2xl font-bold text-white mb-2" id="media-title">Brosur & Pamflet</h3>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed" id="media-desc">
+                            Media cetak satu lembar yang disebarkan langsung ke target konsumen di lokasi fisik strategis. Sangat efektif untuk jangkauan cepat jarak dekat (lokal).
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="p-3 bg-emerald-950/40 rounded-xl border border-emerald-500/30 text-xs">
+                                <span class="text-emerald-400 font-bold block mb-1"><i class="fa-solid fa-thumbs-up"></i> KELEBIHAN:</span>
+                                <span id="media-pros">Biaya awal murah untuk skala kecil, wujud fisik membangun "physical trust", mudah disebarkan ke area lokal.</span>
+                            </div>
+                            <div class="p-3 bg-red-950/40 rounded-xl border border-red-500/30 text-xs">
+                                <span class="text-red-400 font-bold block mb-1"><i class="fa-solid fa-triangle-exclamation"></i> KELEMAHAN:</span>
+                                <span id="media-cons">Konversi sulit diukur, jangkauan terbatas pada wilayah distribusi, mudah terbuang sia-sia tanpa dibaca.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Live Interactive stat bar -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 flex justify-between items-center">
+                        <div class="text-center">
+                            <span class="text-xs text-slate-500 block">JANGKAUAN</span>
+                            <span class="font-bold text-white text-lg font-mono" id="media-stat-reach">Lokal (100 - 1.000)</span>
+                        </div>
+                        <div class="text-center border-x border-slate-800 px-6">
+                            <span class="text-xs text-slate-500 block">BIAYA PRODUKSI</span>
+                            <span class="font-bold text-white text-lg font-mono" id="media-stat-cost">Rp 500 - 1.500 / lembar</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-xs text-slate-500 block">FOKUS UTAMA</span>
+                            <span class="font-bold text-neonPink text-sm font-space uppercase" id="media-stat-focus">Call to Action Langsung</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: MINGGU 11 - INTERACTIVE DESIGN INSPECTOR (BROCHURE DESIGN GAME) -->
+        <section id="slide-3" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-2">
+                <span class="px-3 py-1 bg-neonPink/20 text-neonPink text-xs font-bold rounded-md uppercase tracking-wider">Minggu 11: Kegiatan Praktis</span>
+                <span class="text-xs text-slate-400">Tekan tombol toggle di bawah brosur untuk melihat perbandingannya!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Bedah Desain Media Cetak Fisik</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center flex-grow h-[380px]">
+                <!-- Brochure Mockup Panel -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative w-[280px] h-[360px] glass rounded-2xl p-6 border-2 flex flex-col justify-between transition-all duration-300" id="brochure-card">
+                        <!-- Bad Design / Good Design Layout Content updated via JS -->
+                        <div class="text-center border-b border-dashed border-red-500/40 pb-4" id="brochure-header">
+                            <h4 class="text-xl font-bold font-space text-red-500" id="brochure-title">PROMO SPESIAL BANGET !!!</h4>
+                            <p class="text-[9px] text-slate-400 mt-1">Kami menjual bermacam-macam barang sembako terlengkap termurah tercepat se-Indonesia!</p>
+                        </div>
+                        <div class="my-4 text-center">
+                            <div class="w-full h-24 bg-red-950/20 rounded-xl border border-red-500/20 flex items-center justify-center flex-col gap-1" id="brochure-img-placeholder">
+                                <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+                                <span class="text-[10px] text-slate-400">Gambar blur / buram</span>
+                            </div>
+                            <p class="text-[9px] text-slate-500 mt-2" id="brochure-body">Hubungi segera sales kami di nomor 0812-3456-7890 (Tidak melayani SMS)</p>
+                        </div>
+                        <div class="bg-red-500/10 p-2 rounded-lg border border-red-500/30 text-center" id="brochure-footer">
+                            <span class="text-xs font-bold text-red-500" id="brochure-call">BURUAN SEBELUM HABIS!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Panel -->
+                <div class="md:col-span-7 flex flex-col justify-between h-full py-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="text-xs font-mono px-3 py-1 bg-slate-800 rounded-full border border-slate-700">STUDI KASUS VISUAL</span>
+                            <div class="flex gap-2">
+                                <button onclick="toggleBrochureDesign('bad')" id="btn-design-bad" class="px-3 py-1 text-xs font-bold rounded-lg bg-red-600 text-white border border-red-500 shadow-neonPinkGlow">Brosur Buruk</button>
+                                <button onclick="toggleBrochureDesign('good')" id="btn-design-good" class="px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-400 border border-slate-700">Brosur Baik (Efektif)</button>
+                            </div>
+                        </div>
+
+                        <div class="glass p-4 rounded-xl">
+                            <h4 class="text-white font-bold text-lg mb-2" id="analysis-heading">Masalah Brosur Konvensional Umum:</h4>
+                            <ul class="space-y-2 text-sm text-slate-400" id="analysis-list">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>Teks Terlalu Padat:</strong> Konsumen malas membaca promosi yang terlalu banyak penjelasan bertele-tele.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>Visual Tidak Fokus:</strong> Menggunakan gambar resolusi rendah/buram yang merusak kepercayaan konsumen terhadap kualitas barang.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>CTA Lemah:</strong> Tidak memiliki penawaran khusus yang mendesak (scarcity).</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700">
+                        <p class="text-xs font-bold text-neonPink uppercase tracking-wider mb-1"><i class="fa-solid fa-lightbulb"></i> Tips untuk SMK:</p>
+                        <p class="text-xs text-slate-400">Saat menyusun brosur cetak fisik, gunakan formula <strong>AIDA</strong> (Attention, Interest, Desire, Action) dengan porsi visual minimal 60% dan pastikan kontak/alamat toko tertulis jelas & besar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: MINGGU 12 - DIGITAL MARKETING (INTERACTIVE PORTAL) -->
+        <section id="slide-4" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-neonCyan/20 text-neonCyan text-xs font-bold rounded-md uppercase tracking-wider">Minggu 12: Eksplorasi Ekosistem</span>
+                <span class="text-xs text-slate-400">Pilar Utama Digital Marketing</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Memasuki Ekosistem Digital Marketing</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center flex-grow h-[380px]">
+                <div class="space-y-4">
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Digital marketing bukanlah media tunggal, melainkan sebuah **ekosistem terintegrasi**. Keunggulannya adalah presisi target audiens dan fleksibilitas budget yang tidak dimiliki oleh media cetak fisik.
+                    </p>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="glass p-3 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-neonCyan/15 flex items-center justify-center text-neonCyan"><i class="fa-solid fa-chart-pie"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Targeting Berbasis Data</h4>
+                                <p class="text-xs text-slate-400">Iklan hanya muncul pada orang berumur, berhobi, & berlokasi spesifik sesuai produk.</p>
+                            </div>
+                        </div>
+                        <div class="glass p-3 rounded-xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-neonCyan/15 flex items-center justify-center text-neonCyan"><i class="fa-solid fa-arrows-spin"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm">Interaksi Dua Arah (Real-Time)</h4>
+                                <p class="text-xs text-slate-400">Konsumen bisa langsung bertanya, memberikan ulasan, atau membeli dalam satu klik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass p-6 rounded-2xl flex flex-col justify-between h-full relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-neonCyan/10 rounded-full blur-2xl"></div>
+                    <div>
+                        <h3 class="text-lg font-bold font-space text-white mb-2"><i class="fa-solid fa-laptop-code text-neonCyan mr-2"></i>Aktivitas Praktis Minggu 12</h3>
+                        <p class="text-sm text-slate-400 mb-4">
+                            Siswa akan langsung membongkar anatomi halaman toko di platform digital untuk mencari tahu elemen apa yang memicu keputusan klik beli dari calon konsumen.
+                        </p>
+                        <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700/60 space-y-2">
+                            <div class="flex items-center gap-2 text-xs text-slate-300"><i class="fa-solid fa-check text-neonCyan"></i> Membedah Toko di Marketplace (Shopee/Tokopedia)</div>
+                            <div class="flex items-center gap-2 text-xs text-slate-300"><i class="fa-solid fa-check text-neonCyan"></i> Analisis Elemen Visual Bio Instagram Business</div>
+                            <div class="flex items-center gap-2 text-xs text-slate-300"><i class="fa-solid fa-check text-neonCyan"></i> Memahami Peran Copywriting Headline & Gambar Produk HD</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: MINGGU 12 - MARKETPLACE VS IG BUSINESS (INTERACTIVE EXAMINER) -->
+        <section id="slide-5" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-2">
+                <span class="px-3 py-1 bg-neonCyan/20 text-neonCyan text-xs font-bold rounded-md uppercase tracking-wider">Minggu 12: Kegiatan Analisis</span>
+                <span class="text-xs text-slate-400">Pilih platform di kanan untuk menganalisis elemen visual!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Analisis Fungsional Akun Bisnis</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Mockup Screen Visual representation (Left) -->
+                <div class="md:col-span-5 flex justify-center items-center">
+                    <div class="w-[280px] h-[360px] glass rounded-3xl border border-neonCyan/30 p-4 flex flex-col justify-between relative overflow-hidden" id="platform-phone">
+                        <!-- Top status bar mock -->
+                        <div class="flex justify-between items-center text-[10px] text-slate-500 pb-2 border-b border-slate-800">
+                            <span>09:41</span>
+                            <div class="flex gap-1"><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></div>
+                        </div>
+                        
+                        <!-- Main Frame dynamic container -->
+                        <div id="phone-frame-content" class="flex-grow flex flex-col justify-start mt-3 overflow-y-auto">
+                            <!-- Instagram mock content default -->
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full border-2 border-neonPink p-0.5"><div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-store text-xs text-neonPink"></i></div></div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-white">@SembakoModern.id</h5>
+                                    <span class="text-[9px] text-slate-400">Akun Bisnis Resmi</span>
+                                </div>
+                            </div>
+                            <p class="text-[9px] text-slate-300 mt-2 font-mono">⚡️ Grosir sembako terpercaya se-Medan<br>📍 Jln. Adam Malik No. 20<br>👇 Order langsung klik Link bio!</p>
+                            <div class="grid grid-cols-3 gap-1 mt-3">
+                                <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                                <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                                <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom Nav bar mock -->
+                        <div class="flex justify-around text-slate-600 text-xs pt-2 border-t border-slate-800" id="phone-footer-icons">
+                            <i class="fa-solid fa-house text-neonCyan"></i>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Examination Panel (Right) -->
+                <div class="md:col-span-7 flex flex-col justify-between h-full py-2">
+                    <div class="space-y-4">
+                        <div class="flex gap-2">
+                            <button onclick="togglePlatformAnalysis('instagram')" id="btn-plat-ig" class="px-4 py-2 text-xs font-bold rounded-xl bg-neonCyan text-black font-space">Instagram Business</button>
+                            <button onclick="togglePlatformAnalysis('marketplace')" id="btn-plat-mp" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-800 text-slate-400 font-space">Marketplace (Shopee)</button>
+                        </div>
+                        
+                        <div class="glass p-4 rounded-xl">
+                            <h4 class="text-white font-bold text-lg mb-2" id="plat-heading">Elemen Kunci Instagram Business:</h4>
+                            <ul class="space-y-2 text-sm text-slate-400" id="plat-features">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Bio Profil Ringkas:</strong> Penjelasan padat tentang solusi produk & CTA tautan transaksi.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Highlight Cerita (Sorotan):</strong> Menyimpan testimoni pelanggan, bukti kirim, FAQ, dan price-list.</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Feeds Estetis & HD:</strong> Konsumen membeli visual sebelum merasakan fisik barang.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-slate-900/80 rounded-xl border border-slate-700">
+                        <p class="text-xs font-bold text-neonCyan uppercase tracking-wider mb-1">Tugas Individu Siswa:</p>
+                        <p class="text-xs text-slate-400" id="plat-assignment">Buka salah satu akun Instagram bisnis brand lokal, catat elemen copywriting pada Bio mereka, dan simpulkan apakah penawaran mereka sudah menarik audiens atau belum.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: MINGGU 13 - COMPARISON (INTERACTIVE BUDGET SIMULATOR) -->
+        <section id="slide-6" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-2">
+                <span class="px-3 py-1 bg-neonYellow/20 text-neonYellow text-xs font-bold rounded-md uppercase tracking-wider">Minggu 13: Studi Biaya & Efisiensi</span>
+                <span class="text-xs text-slate-400">Geser slider budget di bawah untuk mensimulasikan efisiensi biaya secara live!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-2">Cetak Fisik vs Paid Ads (Simulasi Budget)</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Simulator Controls & Chart (Left) -->
+                <div class="md:col-span-7 flex flex-col justify-between py-2">
+                    <div class="glass p-5 rounded-2xl">
+                        <label for="budgetSlider" class="text-sm font-bold text-slate-300 block mb-2 flex justify-between">
+                            <span>ANGGARAN PROMOSI (RUPIAH):</span>
+                            <span id="sliderValDisplay" class="text-neonYellow font-mono text-xl">Rp 250.000</span>
+                        </label>
+                        <input type="range" id="budgetSlider" min="50000" max="2000000" step="50000" value="250000" oninput="updateSimulation()" class="w-full accent-neonYellow bg-slate-800 h-2 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Dynamic Live Chart representation -->
+                    <div class="space-y-4 my-2">
+                        <!-- Cetak Bar -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs text-slate-400">
+                                <span>Estimasi Brosur Cetak Fisik</span>
+                                <span id="bar-cetak-val" class="font-bold text-white font-mono">500 Orang</span>
+                            </div>
+                            <div class="w-full h-8 bg-slate-900 rounded-lg overflow-hidden border border-slate-700">
+                                <div id="bar-cetak" class="h-full bg-neonPink transition-all duration-300 flex items-center justify-end px-3 text-[10px] text-black font-extrabold" style="width: 10%;">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Digital Bar -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs text-slate-400">
+                                <span>Estimasi Jangkauan Sosmed Ads (FB/IG/TikTok)</span>
+                                <span id="bar-digital-val" class="font-bold text-neonCyan font-mono">25.000 Orang</span>
+                            </div>
+                            <div class="w-full h-8 bg-slate-900 rounded-lg overflow-hidden border border-slate-700">
+                                <div id="bar-digital" class="h-full bg-neonCyan transition-all duration-300 flex items-center justify-end px-3 text-[10px] text-black font-extrabold" style="width: 100%;">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-[11px] text-slate-400 leading-relaxed">
+                        *Asumsi biaya: Brosur Rp 500/lembar, Sosmed Ads CPM (Cost Per 1000 Impressions) Rp 10.000. Data bersifat estimasi ilmiah untuk pembelajaran media.
+                    </div>
+                </div>
+
+                <!-- Analysis Summary Panel (Right) -->
+                <div class="md:col-span-5 glass p-6 rounded-2xl flex flex-col justify-between h-full relative overflow-hidden">
+                    <div>
+                        <h4 class="text-white font-bold text-lg mb-3 border-b border-slate-800 pb-2"><i class="fa-solid fa-chart-simple text-neonYellow mr-2"></i>Analisis Efisiensi</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Rasio Jangkauan:</span>
+                                <span class="text-neonCyan font-bold" id="sim-ratio">1 : 50 Kali Lipat</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Tenaga Distribusi:</span>
+                                <span class="text-white font-bold" id="sim-labor">Otomatis (Sistem)</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-400">Fleksibilitas Promo:</span>
+                                <span class="text-white font-bold" id="sim-flex">Sangat Tinggi</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-neonYellow/10 rounded-xl border border-neonYellow/30 text-xs">
+                        <p class="font-bold text-neonYellow uppercase mb-1">MENGAPA BEDA JAUH?</p>
+                        <p class="text-slate-400 leading-relaxed">Brosur membutuhkan biaya cetak per kertas + biaya orang untuk membagikan. Sosmed Ads hanya butuh 1 gambar digital dan algoritmanya langsung menampilkannya ke HP pengguna target secara simultan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: MINGGU 13 - TABLE COMPARISON (OVERVIEW) -->
+        <section id="slide-7" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-neonYellow/20 text-neonYellow text-xs font-bold rounded-md uppercase tracking-wider">Minggu 13: Ringkasan Analitis</span>
+                <span class="text-xs text-slate-400">Matriks Perbandingan</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Matriks Perbandingan Lengkap</h2>
+
+            <div class="glass rounded-2xl overflow-hidden flex-grow flex flex-col justify-between h-[360px]">
+                <div class="overflow-y-auto max-h-[300px]">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-900 border-b border-slate-800 text-slate-300 uppercase text-xs font-space tracking-wider">
+                            <tr>
+                                <th class="p-4">Fitur Pembanding</th>
+                                <th class="p-4 text-neonPink">Iklan Fisik (Konvensional)</th>
+                                <th class="p-4 text-neonCyan">Iklan Berbayar (Sosmed Ads)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/50 text-slate-300">
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Fleksibilitas Konten</td>
+                                <td class="p-3">Statis (Tidak bisa diubah jika salah cetak)</td>
+                                <td class="p-3">Sangat Fleksibel (Bisa edit/ganti kapan saja)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Target Sasaran</td>
+                                <td class="p-3">Acak (Berdasarkan siapa saja yang lewat)</td>
+                                <td class="p-3">Sangat Spesifik (Usia, lokasi, minat hobi)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Kemudahan Pengukuran</td>
+                                <td class="p-3">Sangat Sulit (Hanya tebakan kasar)</td>
+                                <td class="p-3">Sangat Akurat (Tercatat detail di dashboard)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-white">Potensi Viralitas</td>
+                                <td class="p-3">Sangat Rendah (Brosur tidak bisa di-share)</td>
+                                <td class="p-3">Tinggi (Bisa di-share otomatis tanpa biaya tambahan)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-3 bg-slate-900/60 border-t border-slate-800 text-center text-xs text-slate-400">
+                    *Meskipun digital unggul di hampir semua aspek, iklan konvensional masih memiliki peran kuat untuk bisnis berkarakter fisik kuat (Contoh: Banner/Baliho Toko).
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: MINGGU 13 - TUGAS KELOMPOK (DASHBOARD TUGAS) -->
+        <section id="slide-8" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-2">
+                <span class="px-3 py-1 bg-neonYellow/20 text-neonYellow text-xs font-bold rounded-md uppercase tracking-wider">Minggu 13: Project Tugas Kelompok</span>
+                <span class="text-xs text-slate-400">Klik checklist untuk menyelesaikannya!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Laporan Perbandingan Efektivitas UMKM</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Task Details (Left) -->
+                <div class="md:col-span-7 flex flex-col justify-between py-2">
+                    <div class="glass p-5 rounded-2xl relative overflow-hidden">
+                        <div class="absolute -right-20 -top-20 w-44 h-44 bg-neonYellow/10 rounded-full blur-2xl"></div>
+                        <h4 class="text-white font-bold text-lg mb-3">Skenario Tugas Kelompok</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Setiap kelompok berperan sebagai **Agensi Konsultan Marketing**. Tugas kalian adalah mewawancarai satu UMKM lokal di dekat sekolah/rumah, lalu membuat analisis komparasi biaya jika mereka menggunakan brosur dibanding beriklan di Facebook/Instagram Ads.
+                        </p>
+                        <div class="flex items-center gap-3 bg-slate-900/80 p-3 rounded-xl border border-slate-700 text-xs text-neonYellow">
+                            <i class="fa-solid fa-file-pdf text-xl"></i>
+                            <div>
+                                <span class="font-bold block">OUTPUT TUGAS:</span>
+                                <span>Laporan PDF berisi detail tabel biaya, target demografi, dan rekomendasi konkrit untuk UMKM.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Checklist (Right) -->
+                <div class="md:col-span-5 glass p-6 rounded-2xl flex flex-col justify-between h-full">
+                    <div>
+                        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Langkah Pengerjaan Kelompok</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 p-2 bg-slate-900/60 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors">
+                                <input type="checkbox" class="mt-1 accent-neonYellow w-4 h-4">
+                                <div class="text-xs text-slate-300">
+                                    <span class="font-bold block text-white">Langkah 1: Wawancara UMKM</span>
+                                    <span>Pilih UMKM setempat, tanyakan produk utama & anggaran iklan bulanan mereka.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-2 bg-slate-900/60 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors">
+                                <input type="checkbox" class="mt-1 accent-neonYellow w-4 h-4">
+                                <div class="text-xs text-slate-300">
+                                    <span class="font-bold block text-white">Langkah 2: Simulasi Rencana Biaya</span>
+                                    <span>Gunakan simulator slide 7 untuk memprediksi angka cetak brosur vs social media ads.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-2 bg-slate-900/60 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors">
+                                <input type="checkbox" class="mt-1 accent-neonYellow w-4 h-4">
+                                <div class="text-xs text-slate-300">
+                                    <span class="font-bold block text-white">Langkah 3: Susun Rekomendasi</span>
+                                    <span>Berikan saran praktis kepada UMKM: Mana media yang harus mereka pilih terlebih dahulu.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: MINGGU 14 - ETIKA & REGULASI (INTRO) -->
+        <section id="slide-9" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-4">
+                <span class="px-3 py-1 bg-neonGreen/20 text-neonGreen text-xs font-bold rounded-md uppercase tracking-wider">Minggu 14: Etika Dasar & Regulasi</span>
+                <span class="text-xs text-slate-400">Fondasi Integritas Bisnis</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Etika & Aturan Hukum di Era Digital</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center flex-grow h-[380px]">
+                <div class="space-y-4">
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Pemasaran tanpa etika dan kepatuhan hukum hanya akan menghancurkan reputasi bisnis dalam sekejap. Bisnis digital menyisakan **jejak digital abadi** yang sangat mudah dilaporkan oleh konsumen yang merasa dirugikan.
+                    </p>
+                    <div class="glass p-4 rounded-xl border border-neonGreen/30 relative">
+                        <div class="absolute right-4 top-4 text-neonGreen/20"><i class="fa-solid fa-gavel text-4xl"></i></div>
+                        <h4 class="text-white font-bold text-sm mb-1">UU ITE (Informasi dan Transaksi Elektronik)</h4>
+                        <p class="text-xs text-slate-400">Aturan hukum utama di Indonesia yang melarang penyebaran berita bohong, ujaran kebencian, penipuan online, serta ulasan palsu yang merugikan pihak lain.</p>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-2xl flex flex-col justify-between h-full relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-neonGreen/10 rounded-full blur-2xl"></div>
+                    <div>
+                        <h3 class="text-lg font-bold font-space text-white mb-2"><i class="fa-solid fa-shield-halved text-neonGreen mr-2"></i>3 Aturan Dasar Etika Komunikasi Penawaran</h3>
+                        <div class="space-y-3 mt-4">
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen text-xs font-bold flex items-center justify-center">1</span>
+                                <div class="text-xs text-slate-300">
+                                    <strong class="text-white">Menyajikan Data Jujur:</strong> Deskripsi, spesifikasi barang, foto, dan stok barang wajib sesuai dengan wujud aslinya.
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen text-xs font-bold flex items-center justify-center">2</span>
+                                <div class="text-xs text-slate-300">
+                                    <strong class="text-white">Transparansi Harga:</strong> Menghindari praktik biaya tersembunyi yang mendadak ditambahkan saat proses bayar (checkout).
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-neonGreen/20 text-neonGreen text-xs font-bold flex items-center justify-center">3</span>
+                                <div class="text-xs text-slate-300">
+                                    <strong class="text-white">Privasi Konsumen:</strong> Dilarang menyalahgunakan data nomor HP atau alamat konsumen untuk spam tanpa izin tertulis.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: MINGGU 14 - "JUJUR ATAU LICIK" MINI GAME -->
+        <section id="slide-10" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <div class="flex justify-between items-center mb-2">
+                <span class="px-3 py-1 bg-neonGreen/20 text-neonGreen text-xs font-bold rounded-md uppercase tracking-wider">Minggu 14: Simulasi Interaktif</span>
+                <span class="text-xs text-slate-400">Pilihlah salah satu skenario untuk membuktikannya!</span>
+            </div>
+            <h2 class="slide-title text-3xl font-space font-bold mb-4">Simulasi Interaktif: Jujur atau Licik?</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Scenario Card Selector (Left) -->
+                <div class="md:col-span-5 flex flex-col gap-2 justify-center" id="game-selectors">
+                    <button onclick="loadScenario(1)" id="scenario-1" class="scenario-btn p-3 rounded-xl text-left font-space text-sm font-semibold border bg-neonGreen text-black border-neonGreen shadow-neonGreenGlow transition-all">
+                        Kasus A: Ulasan Palsu (Fake Reviews)
+                    </button>
+                    <button onclick="loadScenario(2)" id="scenario-2" class="scenario-btn p-3 rounded-xl text-left font-space text-sm font-semibold border bg-slate-800/60 text-slate-300 border-slate-700 hover:bg-slate-700/50 transition-all">
+                        Kasus B: Foto Produk Editan Berlebihan
+                    </button>
+                    <button onclick="loadScenario(3)" id="scenario-3" class="scenario-btn p-3 rounded-xl text-left font-space text-sm font-semibold border bg-slate-800/60 text-slate-300 border-slate-700 hover:bg-slate-700/50 transition-all">
+                        Kasus C: Biaya Ongkir Tersembunyi
+                    </button>
+                </div>
+
+                <!-- Simulation Result Card (Right) -->
+                <div class="md:col-span-7 glass p-6 rounded-2xl flex flex-col justify-between h-full border border-slate-700">
+                    <div id="game-content-area">
+                        <h4 class="text-white font-bold text-lg mb-2" id="game-title">Kasus A: Ulasan Palsu (Fake Reviews)</h4>
+                        <p class="text-slate-400 text-sm mb-4 leading-relaxed" id="game-description">
+                            Toko online Anda baru saja buka dan tidak ada satu pun pembeli yang percaya. Anda ditawari agensi untuk membeli 200 ulasan positif palsu agar toko Anda terlihat terpercaya di hadapan audiens.
+                        </p>
+                    </div>
+
+                    <!-- Action buttons and visual results -->
+                    <div class="space-y-4">
+                        <div class="flex gap-4" id="game-actions">
+                            <button onclick="chooseEthicalAction('licik')" class="flex-grow py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition-all"><i class="fa-solid fa-bolt mr-2"></i> Pilih Cara Licik</button>
+                            <button onclick="chooseEthicalAction('jujur')" class="flex-grow py-3 bg-neonGreen hover:bg-emerald-600 text-black font-bold rounded-xl text-sm transition-all"><i class="fa-solid fa-shield mr-2"></i> Pilih Cara Jujur</button>
+                        </div>
+                        <div class="hidden p-4 rounded-xl text-xs flex items-start gap-3 transition-all duration-300" id="game-feedback-box">
+                            <!-- Populated on choice click -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: END SLIDE & INTERACTIVE DIGITAL QUESTION BOARD -->
+        <section id="slide-11" class="slide slide-inactive-right absolute w-full h-full flex flex-col justify-center">
+            <h2 class="slide-title text-3xl font-space font-bold mb-4"><i class="fa-solid fa-comments text-neonCyan mr-2"></i>Papan Diskusi & Tanya Jawab SMK</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch flex-grow h-[380px]">
+                <!-- Input Question form (Left) -->
+                <div class="md:col-span-5 flex flex-col justify-between py-2">
+                    <div class="glass p-5 rounded-2xl">
+                        <h4 class="text-white font-bold text-md mb-2">Ajukan Pertanyaan atau Opini Kalian!</h4>
+                        <p class="text-slate-400 text-xs mb-4 leading-relaxed">
+                            Ketik satu pertanyaan atau masukan, lalu klik tombol "Tempelkan" untuk menayangkannya langsung di papan tulis digital presentasi.
+                        </p>
+                        <div class="space-y-3">
+                            <input type="text" id="studentNameInput" placeholder="Nama / Kelompok kalian..." class="w-full bg-slate-900 border border-slate-700 p-3 rounded-xl text-sm text-white focus:border-neonCyan outline-none transition-colors">
+                            <textarea id="questionInput" rows="3" placeholder="Contoh: Apakah iklan baliho sudah kuno untuk UMKM baru?" class="w-full bg-slate-900 border border-slate-700 p-3 rounded-xl text-sm text-white focus:border-neonCyan outline-none transition-colors resize-none"></textarea>
+                            <button onclick="addStickyNote()" class="w-full py-3 bg-neonCyan text-black font-space font-bold rounded-xl text-sm tracking-wide hover:shadow-neonCyanGlow hover:scale-[1.02] active:scale-95 transition-all">TEMPELKAN DI PAPAN <i class="fa-solid fa-thumbtack ml-1"></i></button>
+                        </div>
+                    </div>
+                    <div class="text-[10px] text-slate-500 text-center">
+                        #PemasaranSMK #RookieToPro #DigitalRevolution
+                    </div>
+                </div>
+
+                <!-- Sticky Notes Display Wall (Right) -->
+                <div class="md:col-span-7 glass p-4 rounded-2xl flex flex-col justify-between h-full border border-slate-700 overflow-hidden">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+                        <span class="text-xs font-bold text-neonCyan uppercase tracking-widest"><i class="fa-solid fa-chalkboard mr-2"></i>Digital Wall Board</span>
+                        <button onclick="clearStickyNotes()" class="text-[10px] text-slate-500 hover:text-red-400 transition-colors"><i class="fa-solid fa-trash mr-1"></i> Bersihkan Papan</button>
+                    </div>
+                    
+                    <!-- Dynamic Wall area -->
+                    <div id="sticky-wall" class="flex-grow grid grid-cols-2 gap-3 overflow-y-auto pr-1">
+                        <!-- Default placeholder notes -->
+                        <div class="p-3 bg-yellow-950/40 border border-yellow-500/20 rounded-xl relative overflow-hidden flex flex-col justify-between h-24">
+                            <p class="text-[11px] text-slate-300 italic font-light leading-relaxed">"Saran kelompok kami, UMKM baru sebaiknya fokus ke organik sosmed dulu baru berbayar."</p>
+                            <span class="text-[9px] text-yellow-400 font-bold block mt-2 text-right">— Kelompok 1 (RPL)</span>
+                        </div>
+                        <div class="p-3 bg-purple-950/40 border border-purple-500/20 rounded-xl relative overflow-hidden flex flex-col justify-between h-24">
+                            <p class="text-[11px] text-slate-300 italic font-light leading-relaxed">"Bagaimana tips menghindari akun fake review saat mencari supplier online?"</p>
+                            <span class="text-[9px] text-purple-400 font-bold block mt-2 text-right">— Budi (Bisnis Digital)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER NAV BAR -->
+    <footer class="glass px-8 py-4 flex justify-between items-center z-50 border-t border-slate-800">
+        <!-- Brand Signature -->
+        <span class="text-xs text-slate-500 font-mono">Build with ❤️ for SMK Indonesia</span>
+        
+        <!-- Navigation Controls -->
+        <div class="flex items-center gap-3">
+            <button onclick="prevSlide()" class="w-10  h-10 bg-slate-800 border border-slate-700 text-white rounded-xl hover:bg-neonCyan hover:text-black hover:border-neonCyan transition-all flex items-center justify-center">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="px-6 h-10 bg-gradient-to-r from-neonCyan to-cyan-500 text-black font-space font-bold uppercase text-xs tracking-wider rounded-xl shadow-md hover:shadow-neonCyanGlow transition-all flex items-center justify-center gap-2">
+                <span>LANJUT</span> <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT GAMEPLAY -->
+    <script>
+        // Slideshow Navigation Core Logic
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlidesNum').textContent = totalSlides;
+
+        function updateSlidePosition() {
+            slides.forEach((slide, idx) => {
+                slide.classList.remove('slide-active', 'slide-inactive-left', 'slide-inactive-right');
+                if (idx === currentSlideIndex) {
+                    slide.classList.add('slide-active');
+                } else if (idx < currentSlideIndex) {
+                    slide.classList.add('slide-inactive-left');
+                } else {
+                    slide.classList.add('slide-inactive-right');
+                }
+            });
+            document.getElementById('currentSlideNum').textContent = currentSlideIndex + 1;
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                updateSlidePosition();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateSlidePosition();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlideIndex = index;
+                updateSlidePosition();
+            }
+        }
+
+        // Keyboard Support
+        window.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
+                return; // Do not trigger slide change when typing
+            }
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Touch Swipe Gestures
+        let touchStartX = 0;
+        let touchEndX = 0;
+        window.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+        window.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, false);
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+
+
+        // WEEK 11: Interactive Media Inspector Database
+        const mediaDatabase = {
+            brosur: {
+                title: "Brosur & Pamflet",
+                desc: "Media cetak satu lembar yang disebarkan langsung ke target konsumen di lokasi fisik strategis. Sangat efektif untuk jangkauan cepat jarak dekat (lokal).",
+                pros: "Biaya awal murah untuk skala kecil, wujud fisik membangun 'physical trust', mudah disebarkan ke area lokal.",
+                cons: "Konversi sulit diukur, jangkauan terbatas pada wilayah distribusi, mudah terbuang sia-sia tanpa dibaca.",
+                reach: "Lokal (100 - 1.000)",
+                cost: "Rp 500 - 1.500 / lembar",
+                focus: "Call to Action Langsung"
+            },
+            katalog: {
+                title: "Katalog Produk",
+                desc: "Buklet komprehensif berisi daftar barang dagangan lengkap beserta harga, gambar HD, dan panduan deskripsi yang ditata rapi.",
+                pros: "Membangun rasa profesionalisme perusahaan, meningkatkan rata-rata belanja karena konsumen melihat opsi produk lain.",
+                cons: "Biaya cetak jauh lebih mahal daripada brosur biasa, membutuhkan waktu desain yang lama.",
+                reach: "Kolektor / Pelanggan Inti",
+                cost: "Rp 5.000 - 15.000 / buku",
+                focus: "Presentasi Nilai Produk"
+            },
+            baliho: {
+                title: "Baliho Pinggir Jalan",
+                desc: "Media visual raksasa yang diletakkan di persimpangan jalan protokol dengan tingkat kepadatan lalu lintas (traffic) yang tinggi.",
+                pros: "Membangun prestise merek raksasa, mustahil dilewati (tidak bisa di-skip), bertahan dalam jangka waktu lama.",
+                cons: "Biaya sewa, perizinan, pemasangan sangat mahal untuk ukuran UMKM pemula.",
+                reach: "Massa / Luas (10k - 100k+)",
+                cost: "Rp 5jt - 50jt / bulan",
+                focus: "Membangun Brand Awareness"
+            }
+        };
+
+        function inspectMedia(key) {
+            // Reset tab backgrounds
+            document.querySelectorAll('.inspect-tab-btn').forEach(btn => {
+                btn.className = "inspect-tab-btn flex items-center justify-between p-4 rounded-xl text-left font-space font-semibold transition-all bg-slate-800/60 text-slate-300 hover:bg-slate-700/50";
+            });
+            // Set active button
+            const activeBtn = document.getElementById(`btn-${key}`);
+            activeBtn.className = `inspect-tab-btn flex items-center justify-between p-4 rounded-xl text-left font-space font-semibold transition-all bg-neonPink text-black`;
+
+            // Update content
+            const data = mediaDatabase[key];
+            document.getElementById('media-title').textContent = data.title;
+            document.getElementById('media-desc').textContent = data.desc;
+            document.getElementById('media-pros').textContent = data.pros;
+            document.getElementById('media-cons').textContent = data.cons;
+            document.getElementById('media-stat-reach').textContent = data.reach;
+            document.getElementById('media-stat-cost').textContent = data.cost;
+            document.getElementById('media-stat-focus').textContent = data.focus;
+        }
+
+
+        // WEEK 11: Brochure Design Toggle
+        function toggleBrochureDesign(type) {
+            const card = document.getElementById('brochure-card');
+            const heading = document.getElementById('analysis-heading');
+            const list = document.getElementById('analysis-list');
+            const btnBad = document.getElementById('btn-design-bad');
+            const btnGood = document.getElementById('btn-design-good');
+
+            if (type === 'bad') {
+                btnBad.className = "px-3 py-1 text-xs font-bold rounded-lg bg-red-600 text-white border border-red-500 shadow-neonPinkGlow";
+                btnGood.className = "px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-400 border border-slate-700";
+                
+                card.className = "relative w-[280px] h-[360px] glass rounded-2xl p-6 border-2 border-red-500 flex flex-col justify-between transition-all duration-300";
+                card.innerHTML = `
+                    <div class="text-center border-b border-dashed border-red-500/40 pb-4">
+                        <h4 class="text-xl font-bold font-space text-red-500">PROMO SPESIAL BANGET !!!</h4>
+                        <p class="text-[9px] text-slate-400 mt-1">Kami menjual bermacam-macam barang sembako terlengkap termurah tercepat se-Indonesia!</p>
+                    </div>
+                    <div class="my-4 text-center">
+                        <div class="w-full h-24 bg-red-950/20 rounded-xl border border-red-500/20 flex items-center justify-center flex-col gap-1">
+                            <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl"></i>
+                            <span class="text-[10px] text-slate-400">Gambar blur / buram</span>
+                        </div>
+                        <p class="text-[9px] text-slate-500 mt-2">Hubungi segera sales kami di nomor 0812-3456-7890 (Tidak melayani SMS)</p>
+                    </div>
+                    <div class="bg-red-500/10 p-2 rounded-lg border border-red-500/30 text-center">
+                        <span class="text-xs font-bold text-red-500">BURUAN SEBELUM HABIS!</span>
+                    </div>
+                `;
+
+                heading.textContent = "Masalah Brosur Konvensional Umum:";
+                list.innerHTML = `
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>Teks Terlalu Padat:</strong> Konsumen malas membaca promosi yang terlalu banyak penjelasan bertele-tele.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>Visual Tidak Fokus:</strong> Menggunakan gambar resolusi rendah/buram yang merusak kepercayaan konsumen terhadap kualitas barang.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-xmark text-red-500 mt-1"></i> <span><strong>CTA Lemah:</strong> Tidak memiliki penawaran khusus yang mendesak (scarcity).</span></li>
+                `;
+            } else {
+                btnBad.className = "px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-400 border border-slate-700";
+                btnGood.className = "px-3 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white border border-emerald-500 shadow-neonGreenGlow";
+
+                card.className = "relative w-[280px] h-[360px] glass rounded-2xl p-6 border-2 border-emerald-500 flex flex-col justify-between transition-all duration-300";
+                card.innerHTML = `
+                    <div class="text-center border-b border-dashed border-emerald-500/40 pb-4">
+                        <span class="px-2 py-0.5 bg-yellow-500 text-black text-[8px] font-bold uppercase rounded">PROMO TERBATAS</span>
+                        <h4 class="text-xl font-bold font-space text-white mt-1">Sembako Cepat Hemat</h4>
+                        <p class="text-[9px] text-slate-400 mt-0.5">Beli Beras Premium Gratis 1 Liter Minyak Goreng!</p>
+                    </div>
+                    <div class="my-3 text-center">
+                        <div class="w-full h-24 bg-emerald-950/20 rounded-xl border border-emerald-500/20 flex items-center justify-center flex-col gap-1">
+                            <i class="fa-solid fa-bowl-rice text-emerald-400 text-2xl"></i>
+                            <span class="text-[10px] text-slate-300 font-bold">GAMBAR BERAS HD</span>
+                        </div>
+                        <p class="text-[9px] text-emerald-400 mt-2 font-mono"><i class="fa-solid fa-location-dot"></i> Jln. Adam Malik No. 20 (Simpang Barat)</p>
+                    </div>
+                    <div class="bg-yellow-500 p-2 rounded-lg text-center">
+                        <span class="text-xs font-bold text-black">Bawa Brosur Ini: Diskon 10%!</span>
+                    </div>
+                `;
+
+                heading.textContent = "Keunggulan Brosur Baik & Efektif:";
+                list.innerHTML = `
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> <span><strong>Headline Menjual:</strong> Menawarkan solusi/promosi langsung yang menguntungkan pembeli.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> <span><strong>Gambar Menarik:</strong> Visual produk bersih, tajam, dan membuat lapar/ingin beli.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i> <span><strong>CTA & Lokasi Jelas:</strong> Konsumen tahu langkah apa yang harus dilakukan (membawa brosur untuk klaim diskon).</span></li>
+                `;
+            }
+        }
+
+
+        // WEEK 12: Marketplace vs IG Business Selector
+        function togglePlatformAnalysis(plat) {
+            const btnIg = document.getElementById('btn-plat-ig');
+            const btnMp = document.getElementById('btn-plat-mp');
+            const phoneFrame = document.getElementById('phone-frame-content');
+            const footerIcons = document.getElementById('phone-footer-icons');
+            
+            const platHeading = document.getElementById('plat-heading');
+            const platFeatures = document.getElementById('plat-features');
+            const platAssignment = document.getElementById('plat-assignment');
+
+            if (plat === 'instagram') {
+                btnIg.className = "px-4 py-2 text-xs font-bold rounded-xl bg-neonCyan text-black font-space";
+                btnMp.className = "px-4 py-2 text-xs font-bold rounded-xl bg-slate-800 text-slate-400 font-space";
+                
+                footerIcons.innerHTML = `
+                    <i class="fa-solid fa-house text-neonCyan"></i>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <i class="fa-solid fa-user"></i>
+                `;
+
+                phoneFrame.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full border-2 border-neonPink p-0.5"><div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center"><i class="fa-solid fa-store text-xs text-neonPink"></i></div></div>
+                        <div>
+                            <h5 class="text-xs font-bold text-white">@SembakoModern.id</h5>
+                            <span class="text-[9px] text-slate-400">Akun Bisnis Resmi</span>
+                        </div>
+                    </div>
+                    <p class="text-[9px] text-slate-300 mt-2 font-mono">⚡️ Grosir sembako terpercaya se-Medan<br>📍 Jln. Adam Malik No. 20<br>👇 Order langsung klik Link bio!</p>
+                    <div class="grid grid-cols-3 gap-1 mt-3">
+                        <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                        <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                        <div class="aspect-square bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-image text-slate-600"></i></div>
+                    </div>
+                `;
+
+                platHeading.textContent = "Elemen Kunci Instagram Business:";
+                platFeatures.innerHTML = `
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Bio Profil Ringkas:</strong> Penjelasan padat tentang solusi produk & CTA tautan transaksi.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Highlight Cerita (Sorotan):</strong> Menyimpan testimoni pelanggan, bukti kirim, FAQ, dan price-list.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Feeds Estetis & HD:</strong> Konsumen membeli visual sebelum merasakan fisik barang.</span></li>
+                `;
+                platAssignment.textContent = "Buka salah satu akun Instagram bisnis brand lokal, catat elemen copywriting pada Bio mereka, dan simpulkan apakah penawaran mereka sudah menarik audiens atau belum.";
+            } else {
+                btnIg.className = "px-4 py-2 text-xs font-bold rounded-xl bg-slate-800 text-slate-400 font-space";
+                btnMp.className = "px-4 py-2 text-xs font-bold rounded-xl bg-neonCyan text-black font-space";
+                
+                footerIcons.innerHTML = `
+                    <i class="fa-solid fa-house"></i>
+                    <i class="fa-solid fa-envelope"></i>
+                    <i class="fa-solid fa-cart-shopping text-neonCyan"></i>
+                    <i class="fa-solid fa-user"></i>
+                `;
+
+                phoneFrame.innerHTML = `
+                    <div class="flex items-center gap-2 p-1.5 bg-slate-900 rounded-lg">
+                        <i class="fa-solid fa-magnifying-glass text-slate-500 text-[10px]"></i>
+                        <span class="text-[9px] text-slate-400">Beras Premium Murah</span>
+                    </div>
+                    <div class="mt-2 bg-slate-900 p-2 rounded-xl border border-slate-800 flex gap-2">
+                        <div class="w-14 h-14 bg-slate-800 rounded flex items-center justify-center"><i class="fa-solid fa-bowl-rice text-neonCyan"></i></div>
+                        <div class="flex-grow">
+                            <span class="text-[9px] text-slate-400 block">Toko Sembako Jaya</span>
+                            <h6 class="text-[10px] font-bold text-white leading-tight">Beras Premium Cap Kepala Super 10KG</h6>
+                            <span class="text-[10px] text-neonCyan font-bold font-mono">Rp 120.000</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 mt-2">
+                        <span class="text-[8px] px-2 py-0.5 bg-yellow-950 text-yellow-400 rounded border border-yellow-500/20 font-bold">Diskon Toko 10rb</span>
+                        <span class="text-[8px] px-2 py-0.5 bg-cyan-950 text-cyan-400 rounded border border-cyan-500/20 font-bold">Bisa COD</span>
+                    </div>
+                    <p class="text-[8px] text-slate-500 mt-2 font-bold flex items-center gap-1"><i class="fa-solid fa-star text-yellow-400"></i> 4.9 (241 ulasan terverifikasi)</p>
+                `;
+
+                platHeading.textContent = "Elemen Kunci Toko Marketplace:";
+                platFeatures.innerHTML = `
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Gelar Toko & Reputasi:</strong> Bintang toko (4.8 ke atas) serta lencana Star Seller menaikkan konversi belanja drastis.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Diskon & Voucher:</strong> Elemen krusial pemancing aksi check-out instan (Voucher Toko, Free Ongkir).</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-star text-neonCyan mt-1"></i> <span><strong>Ulasan Terverifikasi:</strong> Bagian penentu di mana pembeli saling merekomendasikan produk berdasarkan pengalaman aslinya.</span></li>
+                `;
+                platAssignment.textContent = "Menganalisis salah satu produk terlaris di Shopee, temukan berapa rasio perbandingan jumlah barang terjual dengan total ulasan yang ada.";
+            }
+        }
+
+
+        // WEEK 13: Interactive Budget Simulator Calculations
+        function updateSimulation() {
+            const slider = document.getElementById('budgetSlider');
+            const value = parseInt(slider.value);
+            
+            // Format number
+            document.getElementById('sliderValDisplay').textContent = "Rp " + value.toLocaleString('id-ID');
+
+            // Calculation Constants
+            const COST_PER_BROCHURE = 500; // Rp 500 per brosur
+            const CPM_DIGITAL = 10000;      // Rp 10.000 per 1000 tayang (impressions)
+
+            const reachCetak = Math.round(value / COST_PER_BROCHURE);
+            const reachDigital = Math.round((value / CPM_DIGITAL) * 1000);
+
+            // Update Label values
+            document.getElementById('bar-cetak-val').textContent = `${reachCetak.toLocaleString('id-ID')} Orang`;
+            document.getElementById('bar-digital-val').textContent = `${reachDigital.toLocaleString('id-ID')} Orang`;
+
+            // Calculate percentage width for visual presentation bar (Relative comparison capped)
+            const digitalMaxRepresentation = (2000000 / CPM_DIGITAL) * 1000; // max budget 2M reach
+            const percentDigital = (reachDigital / digitalMaxRepresentation) * 100;
+            const percentCetak = (reachCetak / digitalMaxRepresentation) * 100;
+
+            // Apply widths
+            document.getElementById('bar-digital').style.width = `${Math.max(percentDigital, 10)}%`;
+            document.getElementById('bar-cetak').style.width = `${Math.max(percentCetak, 5)}%`;
+
+            // Display text inside bars if big enough
+            document.getElementById('bar-digital').textContent = reachDigital > 50000 ? `EST. JANGKAUAN SOSMED ADS` : `ADS`;
+            document.getElementById('bar-cetak').textContent = reachCetak > 1000 ? `BROSUR` : ``;
+
+            // Update dynamic ratio
+            const ratioMultiplier = Math.round(reachDigital / reachCetak);
+            document.getElementById('sim-ratio').textContent = `1 : ${ratioMultiplier} Kali Lipat`;
+        }
+
+        // Initialize simulation on first load
+        updateSimulation();
+
+
+        // WEEK 14: Interactive "Jujur atau Licik" Game Sceanarios
+        const scenarioDatabase = {
+            1: {
+                title: "Kasus A: Ulasan Palsu (Fake Reviews)",
+                desc: "Toko online Anda baru saja buka dan tidak ada satu pun pembeli yang percaya. Anda ditawari agensi untuk membeli 200 ulasan positif palsu agar toko Anda terlihat terpercaya di hadapan audiens.",
+                jujurFeedback: {
+                    heading: "Tindakan Jujur Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 shadow-neonGreenGlow",
+                    text: "<strong>Hasil Jangka Panjang:</strong> Anda melatih audiens dengan ulasan asli produk Anda. Bisnis Anda tumbuh sehat, tidak ada ancaman akun di-banned dari pihak marketplace, dan integritas merek Anda terjaga sempurna."
+                },
+                licikFeedback: {
+                    heading: "Tindakan Licik Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-red-950/40 border border-red-500/30 text-red-400 shadow-neonPinkGlow",
+                    text: "<strong>Konsekuensi Bahaya:</strong> Shopee/Tokopedia mendeteksi aktivitas ulasan tidak wajar (Spam Bot). Toko online Anda di-banned permanen, semua reputasi hancur, dan Anda kehilangan modal serta toko Anda sekaligus!"
+                }
+            },
+            2: {
+                title: "Kasus B: Foto Produk Editan Berlebihan",
+                desc: "Anda menjual pakaian kemeja dengan bahan tipis. Di foto editor iklan sosial media, Anda menaikkan kecerahan warna, efek kontras ekstrem, dan menjanjikannya sebagai 'Bahan Tebal Premium'.",
+                jujurFeedback: {
+                    heading: "Tindakan Jujur Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 shadow-neonGreenGlow",
+                    text: "<strong>Hasil Jangka Panjang:</strong> Pembeli mendapatkan kemeja yang sesuai ekspektasi harga tipis. Ulasan pembeli tinggi karena Anda jujur (No Over-promising), serta minim komplain retur pengembalian barang."
+                },
+                licikFeedback: {
+                    heading: "Tindakan Licik Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-red-950/40 border border-red-500/30 text-red-400 shadow-neonPinkGlow",
+                    text: "<strong>Konsekuensi Bahaya:</strong> Konsumen kecewa saat barang fisik sampai karena tipis. Nilai rating toko online Anda anjlok ke bintang 1. Anda terpaksa membayar biaya ongkir balik karena komplain retur massal."
+                }
+            },
+            3: {
+                title: "Kasus C: Biaya Ongkir Tersembunyi",
+                desc: "Untuk memancing klik pembeli di marketplace, Anda memasang harga kemeja sangat murah, namun Anda diam-diam membebankan biaya kemasan (handling fee) yang tinggi di akhir proses pembayaran.",
+                jujurFeedback: {
+                    heading: "Tindakan Jujur Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 shadow-neonGreenGlow",
+                    text: "<strong>Hasil Jangka Panjang:</strong> Konsumen menyukai keterbukaan Anda. Mereka merasa dihargai dan menjadi pelanggan setia karena harga di awal sama dengan di akhir pembayaran."
+                },
+                licikFeedback: {
+                    heading: "Tindakan Licik Dipilih!",
+                    class: "p-4 rounded-xl text-xs flex flex-col gap-1 bg-red-950/40 border border-red-500/30 text-red-400 shadow-neonPinkGlow",
+                    text: "<strong>Konsekuensi Bahaya:</strong> Rasio keranjang belanja terbuang (cart abandonment) melonjak drastis. Calon konsumen kabur di detik-detik akhir karena merasa dibohongi oleh sistem tak transparan."
+                }
+            }
+        };
+
+        let currentActiveScenario = 1;
+
+        function loadScenario(id) {
+            currentActiveScenario = id;
+            // Reset Active classes on buttons
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.className = "scenario-btn p-3 rounded-xl text-left font-space text-sm font-semibold border bg-slate-800/60 text-slate-300 border-slate-700 hover:bg-slate-700/50 transition-all";
+            });
+            // Highlight active scenario
+            document.getElementById(`scenario-${id}`).className = "scenario-btn p-3 rounded-xl text-left font-space text-sm font-semibold border bg-neonGreen text-black border-neonGreen shadow-neonGreenGlow transition-all";
+
+            // Update content
+            const scenario = scenarioDatabase[id];
+            document.getElementById('game-title').textContent = scenario.title;
+            document.getElementById('game-description').textContent = scenario.desc;
+
+            // Hide feedback box till choice is clicked
+            document.getElementById('game-feedback-box').className = "hidden p-4 rounded-xl text-xs flex items-start gap-3 transition-all duration-300";
+        }
+
+        function chooseEthicalAction(type) {
+            const scenario = scenarioDatabase[currentActiveScenario];
+            const feedbackBox = document.getElementById('game-feedback-box');
+
+            feedbackBox.className = type === 'jujur' ? scenario.jujurFeedback.class : scenario.licikFeedback.class;
+            
+            const icon = type === 'jujur' ? '<i class="fa-solid fa-circle-check text-xl"></i>' : '<i class="fa-solid fa-triangle-exclamation text-xl"></i>';
+            const feedbackData = type === 'jujur' ? scenario.jujurFeedback : scenario.licikFeedback;
+
+            feedbackBox.innerHTML = `
+                <div class="flex-shrink-0 mt-0.5">${icon}</div>
+                <div>
+                    <span class="font-bold block text-sm mb-1">${feedbackData.heading}</span>
+                    <span>${feedbackData.text}</span>
+                </div>
+            `;
+        }
+
+
+        // STICKY NOTES DISCUSSION BOARD LOGIC
+        const wallColors = [
+            'bg-yellow-950/40 border-yellow-500/20 text-yellow-400',
+            'bg-purple-950/40 border-purple-500/20 text-purple-400',
+            'bg-cyan-950/40 border-cyan-500/20 text-cyan-400',
+            'bg-emerald-950/40 border-emerald-500/20 text-emerald-400',
+            'bg-pink-950/40 border-pink-500/20 text-pink-400'
+        ];
+
+        function addStickyNote() {
+            const name = document.getElementById('studentNameInput').value.trim();
+            const text = document.getElementById('questionInput').value.trim();
+
+            if (!text) {
+                // simple custom feedback message without alert
+                document.getElementById('questionInput').focus();
+                document.getElementById('questionInput').placeholder = "⚠️ KOLOM INI WAJIB DIISI!";
+                return;
+            }
+
+            const sender = name ? name : "Anonim";
+            const colorClass = wallColors[Math.floor(Math.random() * wallColors.length)];
+
+            const newNote = document.createElement('div');
+            newNote.className = `p-3 ${colorClass} rounded-xl relative overflow-hidden flex flex-col justify-between h-24 border transition-all duration-300 hover:scale-102`;
+            newNote.innerHTML = `
+                <p class="text-[11px] text-slate-300 italic font-light leading-relaxed">"${text}"</p>
+                <span class="text-[9px] font-bold block mt-2 text-right">— ${sender}</span>
+            `;
+
+            const wall = document.getElementById('sticky-wall');
+            wall.prepend(newNote);
+
+            // Reset Input forms
+            document.getElementById('studentNameInput').value = "";
+            document.getElementById('questionInput').value = "";
+            document.getElementById('questionInput').placeholder = "Contoh: Apakah iklan baliho sudah kuno untuk UMKM baru?";
+        }
+
+        function clearStickyNotes() {
+            const wall = document.getElementById('sticky-wall');
+            wall.innerHTML = `
+                <div class="p-3 bg-slate-800/20 border border-slate-700/30 rounded-xl relative overflow-hidden flex flex-col justify-between h-24">
+                    <p class="text-[11px] text-slate-500 italic font-light leading-relaxed">Papan tulis bersih. Masukkan ide kalian di kolom sebelah kiri.</p>
+                    <span class="text-[9px] text-slate-500 font-bold block mt-2 text-right">— Admin</span>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
